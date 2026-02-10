@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Élégance - Cotonou</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Salon Élégance</h1>
+        <p>Votre beauté, notre passion</p>
+    </header>
+
+    <section class="hero">
+        <h2>Bienvenue chez Salon Élégance</h2>
+        <p>Coiffure moderne, tresses et soins capillaires à Cotonou.</p>
+        <a href="https://wa.me/2290194439221" class="btn">Réserver sur WhatsApp</a>
+    </section>
+
+    <section class="services">
+        <h2>Nos Services</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?q=80&w=500" alt="Coiffure Dame">
+                <h3>Coiffure Dame</h3>
+                <p class="price">À partir de 5000 FCFA</p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1632760436102-601202e850b5?q=80&w=500" alt="Tresses">
+                <h3>Tresses</h3>
+                <p class="price">À partir de 8000 FCFA</p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=500" alt="Soins">
+                <h3>Soins Capillaires</h3>
+                <p class="price">À partir de 3000 FCFA</p>
+            </div>
+        </div>
+    </section>
+    <section class="gallery">
+    <h2>Nos Réalisations</h2>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=400" alt="Coiffure 1" onclick="openLightbox(this.src)">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f802b1b1?q=80&w=400" alt="Coiffure 2" onclick="openLightbox(this.src)">
+        <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?q=80&w=400" alt="Coiffure 3" onclick="openLightbox(this.src)">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=400" alt="Coiffure 4" onclick="openLightbox(this.src)">
+    </div>
+</section>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close">&times;</span>
+    <img id="lightbox-img" src="" alt="Agrandissement">
+</div>
+
+
+    <a href="https://wa.me/2290194439221" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <footer style="text-align: center; padding: 20px; background: #111; color: white;">
+        <p>&copy; 2026 Royal Business & Motivation </p>
+    </footer>
+<script>
+    function openLightbox(src) {
+        document.getElementById('lightbox').style.display = 'flex';
+        document.getElementById('lightbox-img').src = src;
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
