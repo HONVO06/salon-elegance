@@ -49,6 +49,39 @@
         <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?q=80&w=400" alt="Coiffure 3" onclick="openLightbox(this.src)">
         <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=400" alt="Coiffure 4" onclick="openLightbox(this.src)">
     </div>
+    <section class="admin-section" id="adminArea" style="background:#eee; padding: 40px 20px;">
+    <h2>Espace Gestionnaire</h2>
+    
+    <div id="lockScreen">
+        <button onclick="unlockAdmin()" class="btn" style="background:#555;">Déverrouiller l'accès</button>
+    </div>
+
+    <div id="adminContent" style="display:none;">
+        <div class="gest-card">
+            <h3>Enregistrer une Vente</h3>
+            <input type="text" id="serviceName" placeholder="Nom du service">
+            <input type="number" id="servicePrice" placeholder="Prix (FCFA)">
+            <button onclick="ajouterVente()" class="btn">Valider la vente</button>
+        </div>
+
+        <div class="gest-card" style="margin-top:20px;">
+            <h3>Inventaire Stock</h3>
+            <p>Mèches restantes : <span id="countMeches">10</span></p>
+            <button onclick="utiliserStock('meches')" class="btn" style="background:orange;">Utiliser 1 mèche</button>
+            <button onclick="rechargerStock('meches')" style="font-size: 12px; margin-top:5px;">Réapprovisionner</button>
+        </div>
+
+        <div class="gest-card" style="text-align: center; border-top: 4px solid #2ecc71;">
+    <p style="color: #7f8c8d; margin-bottom: 5px;">Recette totale aujourd'hui</p>
+    <h3 style="font-size: 2em; margin: 0; color: #2ecc71;">
+        <span id="totalJour">0</span> <small>FCFA</small>
+    </h3>
+</div>
+
+    </div>
+</section>
+
+
 </section>
 
 <div id="lightbox" class="lightbox" onclick="closeLightbox()">
@@ -65,15 +98,64 @@
         <p>&copy; 2026 Royal Business & Motivation </p>
     </footer>
 <script>
-    function openLightbox(src) {
-        document.getElementById('lightbox').style.display = 'flex';
-        document.getElementById('lightbox-img').src = src;
-    }
+  // --- CONFIGURATION INITIALE ---
+let totalCaisse = localStorage.getItem('totalCaisse') || 0;
+let stockMeches = localStorage.getItem('stockMeches') || 10;
+const CODE_PIN = "1234"; // Tu pourras changer le code ici
 
-    function closeLightbox() {
-        document.getElementById('lightbox').style.display = 'none';
+document.getElementById('totalJour').innerText = totalCaisse;
+document.getElementById('countMeches').innerText = stockMeches;
+
+// --- FONCTION DE SÉCURITÉ ---
+function unlockAdmin() {
+    let essai = prompt("Entrez le code PIN gestionnaire :");
+    if(essai === CODE_PIN) {
+        document.getElementById('adminContent').style.display = 'block';
+        document.getElementById('lockScreen').style.display = 'none';
+    } else {
+        alert("Code incorrect !");
     }
+}
+
+// --- GESTION DES VENTES ---
+function ajouterVente() {
+    let prix = document.getElementById('servicePrice').value;
+    if(prix > 0) {
+        totalCaisse = parseInt(totalCaisse) + parseInt(prix);
+        localStorage.setItem('totalCaisse', totalCaisse);
+        document.getElementById('totalJour').innerText = totalCaisse;
+        document.getElementById('servicePrice').value = "";
+        alert("Vente enregistrée avec succès !");
+    }
+}
+
+// --- GESTION DU STOCK ---
+function utiliserStock(item) {
+    if(stockMeches > 0) {
+        stockMeches--;
+        localStorage.setItem('stockMeches', stockMeches);
+        document.getElementById('countMeches').innerText = stockMeches;
+    } else {
+        alert("Attention : Stock épuisé !");
+    }
+}
+
+function rechargerStock(item) {
+    let ajout = prompt("Combien d'unités ajoutez-vous ?");
+    if(ajout > 0) {
+        stockMeches = parseInt(stockMeches) + parseInt(ajout);
+        localStorage.setItem('stockMeches', stockMeches);
+        document.getElementById('countMeches').innerText = stockMeches;
+    }
+}
+
+function reinitialiserVentes() {
+    if(confirm("Confirmer la clôture de la caisse ?")) {
+        totalCaisse = 0;
+        localStorage.setItem('totalCaisse', 0);
+        document.getElementById('totalJour').innerText = 0;
+    }
+}
 </script>
-
 </body>
 </html>
